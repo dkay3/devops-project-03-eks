@@ -1,0 +1,35 @@
+# Terraform  never commit these
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/terraform.tfvars
+
+# Helm  working files not needed in repo
+helm/*/charts/
+helm/*/Chart.lock
+
+# AWS credentials  just in case
+*.pem
+*.key
+.env
+.env.*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# WSL2 / Windows
+*.lnk
+
+
+# Local terraform directory
+.terraform/
+.terraform.lock.hcl
+
+# Production state files
+*.tfstate
+*.tfstate.backup
+
+# Sensitive crash logs
+crash.log

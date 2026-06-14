@@ -1,0 +1,40 @@
+replicaCount: 2
+
+image:
+  repository: ""       # Set this to your ECR repo URL from Project 2
+  tag: "latest"
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5000
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+  host: ""             # Leave blank — ALB assigns a URL automatically
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+env:
+  ENVIRONMENT: "production"
+  APP_VERSION: "3.0.0"
+  SERVICE_NAME: "devops-p03-app"
+  AUTHOR_NAME: "Your Name"
