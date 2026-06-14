@@ -6,9 +6,8 @@ ALB ingress, and GitOps-ready ArgoCD configuration.
 
 ## Live demo
 
-App running at:
 ```
-http://k8s-default-devopsap-dad0ceb4ee-1976066999.us-east-1.elb.amazonaws.com
+"your ingress address"
 ```
 
 ## Architecture
